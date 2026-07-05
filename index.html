@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>抹茶转盘</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="result-band" aria-live="polite">
+        <p class="eyebrow">抹茶转盘</p>
+        <h1 id="roundTitle">今天喝什么</h1>
+        <p id="roundSubtitle">点 GO</p>
+      </section>
+
+      <section class="wheel-layout">
+        <div class="wheel-stage">
+          <div class="pointer" aria-hidden="true"></div>
+          <canvas id="wheel" width="920" height="920" aria-label="抹茶饮品转盘"></canvas>
+          <button id="spinButton" class="spin-button" type="button">
+            <span>GO</span>
+          </button>
+        </div>
+
+        <aside class="drink-panel">
+          <div class="panel-head">
+            <h2>候选</h2>
+            <span id="drinkCount" class="count-pill"></span>
+          </div>
+          <div id="brandFilters" class="brand-filters" aria-label="品牌筛选"></div>
+          <div id="drinkList" class="drink-list"></div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

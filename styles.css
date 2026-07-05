@@ -1,0 +1,362 @@
+:root {
+  color-scheme: light;
+  --ink: #17211b;
+  --muted: #607064;
+  --line: #d9e1d9;
+  --paper: #fbfbf5;
+  --field: #ffffff;
+  --matcha: #79a94a;
+  --deep: #31563a;
+  --tea: #c99c4d;
+  --berry: #c95f6a;
+  --blue: #3d738f;
+  --shadow: 0 24px 70px rgba(35, 55, 42, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family:
+    Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui,
+    sans-serif;
+  background:
+    linear-gradient(145deg, rgba(121, 169, 74, 0.12), transparent 34%),
+    linear-gradient(315deg, rgba(61, 115, 143, 0.14), transparent 38%),
+    var(--paper);
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(1180px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 20px 0 28px;
+}
+
+.result-band {
+  min-height: 118px;
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  padding: 14px 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: clamp(34px, 8vw, 72px);
+  line-height: 1.04;
+}
+
+h2 {
+  font-size: 22px;
+}
+
+#roundSubtitle {
+  margin: 0;
+  color: var(--muted);
+  min-height: 22px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.wheel-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  align-items: center;
+  min-width: 0;
+  padding: 22px 0 0;
+}
+
+.wheel-stage {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  min-width: 0;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+#wheel {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  filter: drop-shadow(var(--shadow));
+}
+
+.pointer {
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  z-index: 3;
+  width: 0;
+  height: 0;
+  border-left: 18px solid transparent;
+  border-right: 18px solid transparent;
+  border-top: 36px solid var(--berry);
+  transform: translateX(-50%);
+  filter: drop-shadow(0 5px 10px rgba(69, 32, 38, 0.25));
+}
+
+.spin-button {
+  position: absolute;
+  z-index: 4;
+  width: clamp(76px, 13vw, 112px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 8px solid #f6fbff;
+  border-radius: 50%;
+  color: #1a8fcd;
+  background: white;
+  box-shadow:
+    inset 0 0 0 2px rgba(26, 143, 205, 0.28),
+    0 16px 34px rgba(30, 54, 39, 0.22);
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.spin-button span {
+  font-size: clamp(22px, 4vw, 35px);
+  font-weight: 900;
+}
+
+.spin-button:hover {
+  transform: scale(1.04);
+}
+
+.spin-button:disabled {
+  cursor: wait;
+  opacity: 0.76;
+  transform: none;
+}
+
+.drink-panel {
+  align-self: stretch;
+  min-height: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: 0 16px 48px rgba(43, 62, 49, 0.08);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.count-pill {
+  flex: 0 0 auto;
+  min-width: 42px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  color: white;
+  background: var(--deep);
+  text-align: center;
+  font-weight: 800;
+}
+
+.brand-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.filter-button {
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--field);
+  cursor: pointer;
+}
+
+.filter-button.is-active {
+  color: white;
+  border-color: var(--deep);
+  background: var(--deep);
+}
+
+.drink-list {
+  display: grid;
+  gap: 8px;
+  max-height: 560px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.drink-item {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+  border-left: 4px solid var(--matcha);
+  border-radius: 6px;
+  background: var(--field);
+}
+
+.drink-brand {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.drink-name {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.source-strip {
+  display: none;
+}
+
+.source-strip p {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    width: min(calc(100% - 20px), 720px);
+    padding-top: max(12px, env(safe-area-inset-top));
+  }
+
+  .wheel-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .drink-panel {
+    align-self: auto;
+    min-width: 0;
+  }
+
+  .drink-list {
+    max-height: 300px;
+  }
+}
+
+@media (max-width: 520px) {
+  body {
+    background:
+      linear-gradient(160deg, rgba(121, 169, 74, 0.14), transparent 42%),
+      var(--paper);
+  }
+
+  .app-shell {
+    width: min(calc(100% - 16px), 430px);
+    padding-bottom: calc(18px + env(safe-area-inset-bottom));
+  }
+
+  .result-band {
+    min-height: 104px;
+    padding: 8px 0 12px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+  }
+
+  h1 {
+    font-size: clamp(34px, 12vw, 48px);
+  }
+
+  #roundSubtitle {
+    min-height: 20px;
+    font-size: 16px;
+  }
+
+  .wheel-layout {
+    padding-top: 14px;
+  }
+
+  .wheel-stage {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .pointer {
+    border-left-width: 13px;
+    border-right-width: 13px;
+    border-top-width: 28px;
+  }
+
+  .spin-button {
+    width: 82px;
+    border-width: 7px;
+  }
+
+  .drink-panel {
+    padding: 12px;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  .brand-filters {
+    flex-wrap: nowrap;
+    gap: 7px;
+    margin: 12px 0;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .filter-button {
+    flex: 0 0 auto;
+    min-height: 32px;
+    padding: 6px 10px;
+    white-space: nowrap;
+  }
+
+  .drink-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    max-height: 170px;
+  }
+
+  .drink-item {
+    min-width: 0;
+    padding: 8px 9px;
+  }
+
+  .drink-brand {
+    font-size: 11px;
+  }
+
+  .drink-name {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+}
